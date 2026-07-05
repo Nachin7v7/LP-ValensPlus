@@ -29,7 +29,7 @@ const cards = [
 
 export default function ProtectionExamples() {
   return (
-    <section className="px-[8%] py-[90px] bg-[#f4f7fb]">
+    <section className="px-[8%] py-16 md:py-[90px] bg-[#f4f7fb]">
       <SectionHeading
         eyebrow="Cómo te protege Valens+"
         title="Riesgos que Valens+ identifica antes que se conviertan en un problema."
@@ -41,7 +41,7 @@ export default function ProtectionExamples() {
             key={c.label}
             {...fadeUp}
             transition={{ delay: i * 0.15 }}
-            className="rounded-3xl bg-white border border-red-100 p-7 hover:shadow-[0_25px_50px_-15px_rgba(220,38,38,0.18)] hover:-translate-y-1.5 transition-all duration-300"
+            className="rounded-3xl bg-white border border-red-100 p-7"
           >
             <span className="flex items-center justify-center w-11 h-11 rounded-full bg-red-50 text-red-500 mb-5">
               <IconAlertTriangle className="w-5 h-5" />

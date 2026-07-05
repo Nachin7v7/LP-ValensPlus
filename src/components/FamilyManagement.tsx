@@ -25,8 +25,8 @@ function FamilyMockup() {
       <div className="blob w-64 h-64 bg-celeste/15 -bottom-8 -right-8" />
       <div className="relative z-10 rounded-[28px] bg-white border border-slate-200/80 shadow-[0_35px_70px_-20px_rgba(16,65,123,0.25)] overflow-hidden">
         <div className="flex">
-          <aside className="w-[150px] bg-gradient-to-b from-azul to-[#0b3159] text-white p-4">
-            <p className="text-xs font-bold uppercase tracking-wide text-celeste mb-4">
+          <aside className="w-[150px] shrink-0 bg-gradient-to-b from-azul to-[#0b3159] text-white p-4">
+            <p className="text-[.65rem] font-bold uppercase tracking-normal text-celeste mb-4 leading-tight">
               Familia Pérez
             </p>
             <ul className="flex flex-col gap-3 text-sm font-semibold">
@@ -65,7 +65,7 @@ function FamilyMockup() {
 
 export default function FamilyManagement() {
   return (
-    <section id="familia" className="px-[8%] py-[90px]">
+    <section id="familia" className="relative overflow-hidden px-[8%] py-16 md:py-[90px]">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center max-w-[1150px] mx-auto">
         <motion.div {...fadeUp}>
           <h2 className="text-3xl md:text-4xl font-extrabold text-azul mb-6">
@@ -81,7 +81,7 @@ export default function FamilyManagement() {
             {idealPara.map((item) => (
               <span
                 key={item}
-                className="text-sm font-semibold text-azul bg-celeste/10 rounded-full px-4 py-1.5"
+                className="text-sm font-semibold text-azul bg-celeste/15 border border-celeste/20 rounded-full px-4 py-1.5"
               >
                 {item}
               </span>

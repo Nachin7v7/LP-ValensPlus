@@ -35,7 +35,7 @@ const rows: { feature: string; tradicional: Mark; recordatorio: Mark; valens: Ma
 
 export default function ComparisonTable() {
   return (
-    <section className="px-[8%] py-[90px] bg-[#f4f7fb]">
+    <section className="px-[8%] py-16 md:py-[90px] bg-[#f4f7fb]">
       <SectionHeading eyebrow="Diferenciación" title="¿Por qué Valens+ es diferente?" />
 
       <motion.div

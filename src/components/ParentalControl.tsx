@@ -50,7 +50,7 @@ function ParentalMockup() {
 
 export default function ParentalControl() {
   return (
-    <section className="px-[8%] py-[90px] bg-[#f4f7fb]">
+    <section className="relative overflow-hidden px-[8%] py-16 md:py-[90px] bg-[#f4f7fb]">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center max-w-[1150px] mx-auto">
         <motion.div {...fadeUp} className="order-2 lg:order-1">
           <ParentalMockup />

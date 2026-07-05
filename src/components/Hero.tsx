@@ -71,7 +71,7 @@ function HeroMockup() {
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden px-[8%] pt-[90px] pb-[80px] bg-gradient-to-b from-[#f2f6fb] to-white">
+    <section id="top" className="relative overflow-hidden px-[8%] pt-12 pb-14 md:pt-[90px] md:pb-[80px] bg-gradient-to-b from-[#f2f6fb] to-white">
       <div className="blob w-[420px] h-[420px] bg-celeste/15 -top-40 left-1/4" />
       <div className="blob w-[380px] h-[380px] bg-azul/10 top-20 right-0" />
 
@@ -82,7 +82,7 @@ export default function Hero() {
             Seguridad Farmacológica Inteligente
           </span>
 
-          <h1 className="text-[2.7rem] leading-[1.15] font-extrabold text-azul">
+          <h1 className="text-3xl sm:text-4xl lg:text-[2.7rem] leading-[1.15] font-extrabold text-azul">
             Protegemos a las personas de{" "}
             <span className="text-gradient">errores, interacciones y riesgos</span>{" "}
             asociados al uso de medicamentos.

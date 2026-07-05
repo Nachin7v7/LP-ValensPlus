@@ -6,40 +6,42 @@
   --color-coral: #e77c5e;
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-html, body, #root {
-  height: 100%;
-}
+  html, body, #root {
+    height: 100%;
+  }
 
-body {
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background: #ffffff;
-  color: #1e293b;
-  line-height: 1.6;
-  overflow-x: hidden;
-}
+  body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #ffffff;
+    color: #1e293b;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
 
-:root {
-  --azul: #10417b;
-  --celeste: #2dbecb;
-  --coral: #e77c5e;
-}
+  :root {
+    --azul: #10417b;
+    --celeste: #2dbecb;
+    --coral: #e77c5e;
+  }
 
-::selection {
-  background: var(--celeste);
-  color: white;
+  ::selection {
+    background: var(--celeste);
+    color: white;
+  }
 }
 
 .blob {

@@ -19,7 +19,7 @@ const audiences = [
 
 export default function Ecosystem() {
   return (
-    <section className="px-[8%] py-[90px]">
+    <section className="px-[8%] py-16 md:py-[90px]">
       <SectionHeading eyebrow="Para quién es Valens+" title="Diseñado para cada actor del cuidado." />
 
       <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 max-w-[1200px] mx-auto">
@@ -28,7 +28,7 @@ export default function Ecosystem() {
             key={a.title}
             {...fadeUp}
             transition={{ delay: i * 0.1 }}
-            className="rounded-2xl bg-white border border-slate-200/80 p-6 h-full hover:shadow-[0_20px_45px_-20px_rgba(16,65,123,0.2)] hover:-translate-y-1 hover:border-celeste/40 transition-all duration-300"
+            className="rounded-2xl bg-white border border-slate-200/80 p-6 h-full"
           >
             <span className="flex items-center justify-center w-10 h-10 rounded-full bg-celeste/10 text-azul mb-4">
               <a.icon className="w-5 h-5" />

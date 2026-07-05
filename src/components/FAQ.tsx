@@ -42,7 +42,7 @@ export default function FAQ() {
   }
 
   return (
-    <section id="faq" className="px-[8%] py-[90px] bg-[#f4f7fb]">
+    <section id="faq" className="px-[8%] py-16 md:py-[90px] bg-[#f4f7fb]">
       <SectionHeading eyebrow="Preguntas frecuentes" title="¿Tienes dudas sobre Valens+?" />
 
       <div className="max-w-[760px] mx-auto flex flex-col gap-3">

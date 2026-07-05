@@ -84,7 +84,7 @@ export default function Waitlist() {
   }
 
   return (
-    <section id="waitlist" className="relative overflow-hidden px-[8%] py-[100px] bg-gradient-to-b from-white to-[#f2f6fb]">
+    <section id="waitlist" className="relative overflow-hidden px-[8%] py-16 md:py-[100px] bg-gradient-to-b from-white to-[#f2f6fb]">
       <div className="blob w-[380px] h-[380px] bg-coral/10 top-10 -left-20" />
 
       <motion.div {...fadeUp} className="relative z-10 text-center max-w-[720px] mx-auto mb-14">

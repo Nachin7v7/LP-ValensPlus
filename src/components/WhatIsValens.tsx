@@ -10,7 +10,7 @@ const fadeUp = {
 
 export default function WhatIsValens() {
   return (
-    <section className="relative overflow-hidden px-[8%] py-[90px] bg-[#f4f7fb]">
+    <section className="relative overflow-hidden px-[8%] py-16 md:py-[90px] bg-[#f4f7fb]">
       <div className="blob w-[360px] h-[360px] bg-celeste/10 top-0 left-1/2 -translate-x-1/2" />
 
       <motion.div {...fadeUp} className="relative z-10 max-w-[760px] mx-auto text-center">

@@ -19,7 +19,7 @@ const indicators = [
 
 export default function ProblemSection() {
   return (
-    <section className="px-[8%] py-[90px]">
+    <section className="px-[8%] py-16 md:py-[90px]">
       <SectionHeading
         eyebrow="El problema"
         title="La mayoría de los errores con medicamentos ocurren fuera del hospital."
@@ -32,7 +32,7 @@ export default function ProblemSection() {
             key={item}
             {...fadeUp}
             transition={{ delay: i * 0.08 }}
-            className="flex flex-col items-start gap-3 rounded-2xl bg-amber-50/70 border border-amber-200/70 p-5 hover:border-amber-300 hover:-translate-y-1 transition-all duration-300"
+            className="flex flex-col items-start gap-3 rounded-2xl bg-amber-50/70 border border-amber-200/70 p-5"
           >
             <span className="flex items-center justify-center w-9 h-9 rounded-full bg-amber-100 text-amber-600">
               <IconAlertTriangle className="w-5 h-5" />

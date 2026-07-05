@@ -17,7 +17,7 @@ const stats = [
 
 export default function DashboardOverview() {
   return (
-    <section className="relative overflow-hidden px-[8%] py-[90px]">
+    <section className="relative overflow-hidden px-[8%] py-16 md:py-[90px]">
       <div className="blob w-[380px] h-[380px] bg-celeste/10 top-10 left-1/2 -translate-x-1/2" />
 
       <motion.div {...fadeUp} className="relative z-10 text-center max-w-[720px] mx-auto mb-14">
@@ -36,7 +36,7 @@ export default function DashboardOverview() {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">
           {stats.map((s) => (
-            <div key={s.label}>
+            <div key={s.label} className="text-center">
               <p className="text-3xl font-extrabold text-gradient">{s.value}</p>
               <p className="text-slate-500 text-sm mt-1">{s.label}</p>
             </div>

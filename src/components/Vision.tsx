@@ -10,7 +10,7 @@ const fadeUp = {
 
 export default function Vision() {
   return (
-    <section className="relative overflow-hidden px-[8%] py-[100px] bg-gradient-to-br from-azul to-[#0b3159] text-white text-center">
+    <section className="relative overflow-hidden px-[8%] py-16 md:py-[100px] bg-gradient-to-br from-azul to-[#0b3159] text-white text-center">
       <div className="blob w-[400px] h-[400px] bg-celeste/15 -top-24 -right-20" />
       <div className="blob w-[320px] h-[320px] bg-coral/15 -bottom-20 -left-16" />
 

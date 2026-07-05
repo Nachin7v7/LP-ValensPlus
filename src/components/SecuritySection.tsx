@@ -41,7 +41,7 @@ const centro = [
 
 export default function SecuritySection() {
   return (
-    <section id="seguridad" className="relative overflow-hidden px-[8%] py-[90px] bg-slate-950 text-white">
+    <section id="seguridad" className="relative overflow-hidden px-[8%] py-16 md:py-[90px] bg-slate-950 text-white">
       <div className="blob w-[420px] h-[420px] bg-celeste/10 -top-32 -left-20" />
       <div className="blob w-[380px] h-[380px] bg-coral/10 bottom-0 right-0" />
 
@@ -59,7 +59,7 @@ export default function SecuritySection() {
               key={b.title}
               {...fadeUp}
               transition={{ delay: i * 0.1 }}
-              className="rounded-2xl bg-white/5 border border-white/10 p-6 hover:bg-white/10 hover:border-celeste/30 transition-all duration-300"
+              className="rounded-2xl bg-white/5 border border-white/10 p-6"
             >
               <span className="flex items-center justify-center w-10 h-10 rounded-full bg-celeste/15 text-celeste mb-4">
                 <b.icon className="w-5 h-5" />
