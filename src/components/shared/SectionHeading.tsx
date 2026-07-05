@@ -16,7 +16,7 @@ export default function SectionHeading({
   const alignClass = align === "center" ? "text-center mx-auto" : "text-left";
 
   return (
-    <div className={`max-w-[820px] ${alignClass} mb-14`}>
+    <div className={`max-w-205 ${alignClass} mb-14`}>
       {eyebrow && (
         <span
           className={`inline-block text-xs font-bold tracking-[0.12em] uppercase mb-4 px-4 py-1.5 rounded-full ${

@@ -58,3 +58,18 @@
   background-clip: text;
   color: transparent;
 }
+
+.hero-bg {
+  background-color: white;
+}
+
+@media (min-width: 1024px) {
+  .hero-bg {
+    background-image:
+      linear-gradient(to right, white 0%, white 40%, rgba(255, 255, 255, 0.55) 60%, rgba(255, 255, 255, 0) 85%),
+      url("/bg-header-pharma.png");
+    background-size: cover, cover;
+    background-position: center, right center;
+    background-repeat: no-repeat, no-repeat;
+  }
+}

@@ -1,14 +1,17 @@
 import { trackEvent } from "@/hooks/useAnalytics";
+import { useI18n } from "@/i18n";
 
 export default function Footer() {
+  const { t } = useI18n();
+
   return (
-    <footer className="bg-slate-950 text-center px-[8%] py-[60px]">
+    <footer className="bg-slate-950 text-center px-[6%] sm:px-[8%] py-15">
       <p className="font-extrabold text-xl text-white mb-2">
         Valens<span className="text-celeste">+</span>
       </p>
 
-      <p className="text-slate-400 text-sm max-w-[420px] mx-auto mb-6">
-        Seguridad farmacológica inteligente para pacientes y familias.
+      <p className="text-slate-400 text-sm max-w-105 mx-auto mb-6">
+        {t.footer.tagline}
       </p>
 
       <div className="flex justify-center gap-6 text-sm font-semibold mb-6">
@@ -35,19 +38,14 @@ export default function Footer() {
           href="mailto:contacto@valensplus.com"
           className="text-slate-300 hover:text-celeste transition-colors"
         >
-          Contacto
+          {t.footer.contact}
         </a>
       </div>
 
-      <div className="border-t border-white/10 max-w-[560px] mx-auto pt-6">
-        <p className="text-sm text-slate-500">
-          Valens+ no diagnostica ni prescribe. Plataforma informativa y
-          preventiva. Consulte siempre con un profesional de salud.
-        </p>
+      <div className="border-t border-white/10 max-w-140 mx-auto pt-6">
+        <p className="text-sm text-slate-500">{t.footer.disclaimer}</p>
 
-        <p className="text-xs text-slate-600 mt-3">
-          © 2026 Valens+. Privacidad, seguridad y ética por diseño.
-        </p>
+        <p className="text-xs text-slate-600 mt-3">{t.footer.copyright}</p>
       </div>
     </footer>
   );

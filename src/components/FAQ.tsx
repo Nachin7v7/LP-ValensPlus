@@ -3,35 +3,10 @@ import { Accordion, AccordionSummary, AccordionDetails } from "@mui/material";
 import SectionHeading from "@/components/shared/SectionHeading";
 import { IconPlus } from "@/components/shared/Icons";
 import { trackEvent } from "@/hooks/useAnalytics";
-
-const faqs = [
-  {
-    question: "¿Valens+ reemplaza a mi médico?",
-    answer:
-      "No. Valens+ ayuda a comprender y organizar información farmacológica, pero no sustituye el criterio clínico profesional.",
-  },
-  {
-    question: "¿Cómo detecta posibles riesgos?",
-    answer:
-      "Analizando información farmacológica relevante para identificar posibles interacciones e incompatibilidades.",
-  },
-  {
-    question: "¿Mis datos están protegidos?",
-    answer:
-      "Sí. La plataforma está diseñada bajo principios de privacidad y seguridad.",
-  },
-  {
-    question: "¿Puedo gestionar familiares?",
-    answer:
-      "Sí. Valens+ permite administrar varios perfiles desde una misma cuenta.",
-  },
-  {
-    question: "¿Funciona para adultos mayores?",
-    answer: "Sí. Es uno de los principales escenarios de uso.",
-  },
-];
+import { useI18n } from "@/i18n";
 
 export default function FAQ() {
+  const { t } = useI18n();
   const [expanded, setExpanded] = useState<number | false>(false);
 
   function handleChange(index: number) {
@@ -42,11 +17,11 @@ export default function FAQ() {
   }
 
   return (
-    <section id="faq" className="px-[8%] py-16 md:py-[90px] bg-[#f4f7fb]">
-      <SectionHeading eyebrow="Preguntas frecuentes" title="¿Tienes dudas sobre Valens+?" />
+    <section id="faq" className="px-[6%] sm:px-[8%] py-16 md:py-22.5 bg-[#f4f7fb]">
+      <SectionHeading eyebrow={t.faq.eyebrow} title={t.faq.title} />
 
-      <div className="max-w-[760px] mx-auto flex flex-col gap-3">
-        {faqs.map((faq, i) => (
+      <div className="max-w-190 mx-auto flex flex-col gap-3">
+        {t.faq.items.map((faq, i) => (
           <Accordion
             key={faq.question}
             expanded={expanded === i}
@@ -65,7 +40,9 @@ export default function FAQ() {
               expandIcon={
                 <span
                   className={`flex items-center justify-center w-7 h-7 rounded-full transition-all duration-300 ${
-                    expanded === i ? "bg-azul text-white rotate-45" : "bg-celeste/10 text-azul"
+                    expanded === i
+                      ? "bg-azul text-white rotate-45"
+                      : "bg-celeste/10 text-azul"
                   }`}
                 >
                   <IconPlus className="w-4 h-4" />
