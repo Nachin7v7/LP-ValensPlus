@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import { Card, CardContent } from "@mui/material";
 import SectionHeading from "@/components/shared/SectionHeading";
+import { IconAlertTriangle } from "@/components/shared/Icons";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -37,26 +37,18 @@ export default function ProtectionExamples() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-7 max-w-[1150px] mx-auto">
         {cards.map((c, i) => (
-          <motion.div key={c.label} {...fadeUp} transition={{ delay: i * 0.15 }}>
-            <Card
-              sx={{
-                borderRadius: "20px",
-                border: "1px solid #fecaca",
-                boxShadow: "none",
-                height: "100%",
-                "&:hover": { boxShadow: "0 20px 40px rgba(0,0,0,.08)" },
-              }}
-            >
-              <CardContent>
-                <p className="text-red-600 font-bold text-sm mb-3">
-                  ⚠ {c.label}
-                </p>
-                <p className="font-extrabold text-azul text-lg mb-2">
-                  {c.main}
-                </p>
-                <p className="text-slate-500 text-[.95rem]">{c.detail}</p>
-              </CardContent>
-            </Card>
+          <motion.div
+            key={c.label}
+            {...fadeUp}
+            transition={{ delay: i * 0.15 }}
+            className="rounded-3xl bg-white border border-red-100 p-7 hover:shadow-[0_25px_50px_-15px_rgba(220,38,38,0.18)] hover:-translate-y-1.5 transition-all duration-300"
+          >
+            <span className="flex items-center justify-center w-11 h-11 rounded-full bg-red-50 text-red-500 mb-5">
+              <IconAlertTriangle className="w-5 h-5" />
+            </span>
+            <p className="text-red-600 font-bold text-sm mb-3 uppercase tracking-wide">{c.label}</p>
+            <p className="font-extrabold text-azul text-lg mb-2">{c.main}</p>
+            <p className="text-slate-500 text-[.95rem]">{c.detail}</p>
           </motion.div>
         ))}
       </div>

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import SectionHeading from "@/components/shared/SectionHeading";
+import { IconAlertTriangle } from "@/components/shared/Icons";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -25,19 +26,21 @@ export default function ProblemSection() {
         subtitle="Cada día millones de personas administran medicamentos sin herramientas que les ayuden a identificar interacciones, duplicidades, dosis incorrectas o riesgos asociados a tratamientos complejos. Pacientes crónicos, adultos mayores, niños y cuidadores enfrentan información fragmentada y difícil de interpretar. Valens+ nace para reducir estos riesgos."
       />
 
-      <motion.div
-        {...fadeUp}
-        className="flex flex-wrap justify-center gap-4 max-w-[900px] mx-auto"
-      >
-        {indicators.map((item) => (
-          <span
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 max-w-[1100px] mx-auto">
+        {indicators.map((item, i) => (
+          <motion.div
             key={item}
-            className="flex items-center gap-2 text-sm font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-4 py-2"
+            {...fadeUp}
+            transition={{ delay: i * 0.08 }}
+            className="flex flex-col items-start gap-3 rounded-2xl bg-amber-50/70 border border-amber-200/70 p-5 hover:border-amber-300 hover:-translate-y-1 transition-all duration-300"
           >
-            ⚠ {item}
-          </span>
+            <span className="flex items-center justify-center w-9 h-9 rounded-full bg-amber-100 text-amber-600">
+              <IconAlertTriangle className="w-5 h-5" />
+            </span>
+            <p className="text-sm font-semibold text-amber-800 leading-snug">{item}</p>
+          </motion.div>
         ))}
-      </motion.div>
+      </div>
     </section>
   );
 }

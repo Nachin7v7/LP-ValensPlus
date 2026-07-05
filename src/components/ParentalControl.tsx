@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { IconCheckCircle } from "@/components/shared/Icons";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -16,25 +17,32 @@ const caracteristicas = [
 
 function ParentalMockup() {
   return (
-    <div className="rounded-[24px] bg-white border border-slate-200 shadow-[0_30px_60px_rgba(15,23,42,0.12)] p-6 max-w-[380px] mx-auto">
-      <div className="flex items-center justify-between mb-5">
-        <div>
-          <p className="font-extrabold text-azul text-lg">Mateo</p>
-          <p className="text-xs text-slate-400">7 años</p>
+    <div className="relative max-w-[380px] mx-auto">
+      <div className="blob w-56 h-56 bg-coral/15 -top-8 -left-8" />
+      <div className="relative z-10 rounded-[28px] bg-white border border-slate-200/80 shadow-[0_35px_70px_-20px_rgba(16,65,123,0.25)] p-6">
+        <div className="flex items-center justify-between mb-5">
+          <div>
+            <p className="font-extrabold text-azul text-lg">Mateo</p>
+            <p className="text-xs text-slate-400">7 años</p>
+          </div>
+          <span className="text-[.7rem] font-semibold uppercase tracking-wide text-celeste bg-celeste/10 rounded-full px-3 py-1">
+            Tratamiento activo
+          </span>
         </div>
-        <span className="text-[.7rem] font-semibold uppercase tracking-wide text-celeste bg-celeste/10 rounded-full px-3 py-1">
-          Tratamiento activo
-        </span>
-      </div>
 
-      <div className="rounded-[16px] bg-slate-50 border border-slate-200 p-4 mb-4">
-        <p className="font-semibold text-slate-800">Amoxicilina</p>
-        <p className="text-slate-500 text-sm mt-1">Próxima dosis: 18:00</p>
-      </div>
+        <div className="rounded-2xl bg-slate-50 border border-slate-200 p-4 mb-4">
+          <p className="font-semibold text-slate-800">Amoxicilina</p>
+          <p className="text-slate-500 text-sm mt-1">Próxima dosis: 18:00</p>
+        </div>
 
-      <div className="flex flex-col gap-1.5 text-sm font-semibold text-emerald-600">
-        <span>✓ Dosis registrada</span>
-        <span>✓ Seguimiento activo</span>
+        <div className="flex flex-col gap-1.5 text-sm font-semibold text-emerald-600">
+          <span className="flex items-center gap-2">
+            <IconCheckCircle className="w-4 h-4" /> Dosis registrada
+          </span>
+          <span className="flex items-center gap-2">
+            <IconCheckCircle className="w-4 h-4" /> Seguimiento activo
+          </span>
+        </div>
       </div>
     </div>
   );
@@ -59,9 +67,11 @@ export default function ParentalControl() {
             rápido a información relevante.
           </p>
 
-          <div className="flex flex-col gap-2 text-slate-600 font-medium">
+          <div className="flex flex-col gap-2.5 text-slate-600 font-medium">
             {caracteristicas.map((c) => (
-              <span key={c}>✓ {c}</span>
+              <span key={c} className="flex items-center gap-2">
+                <IconCheckCircle className="w-4 h-4 text-celeste" /> {c}
+              </span>
             ))}
           </div>
         </motion.div>

@@ -2,7 +2,6 @@ import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import {
   TextField,
-  Button,
   Radio,
   RadioGroup,
   FormControlLabel,
@@ -10,6 +9,8 @@ import {
   Alert,
   CircularProgress,
 } from "@mui/material";
+import { PrimaryButton } from "@/components/shared/Buttons";
+import { IconCheckCircle, IconShield } from "@/components/shared/Icons";
 import { submitLead } from "@/services/waitlist.service";
 import { trackEvent } from "@/hooks/useAnalytics";
 import type { LeadRole } from "@/types/lead";
@@ -31,27 +32,28 @@ const roleOptions: { value: LeadRole; label: string }[] = [
 
 function MobileMockup() {
   return (
-    <div className="rounded-[28px] bg-white border border-slate-200 shadow-[0_30px_60px_rgba(15,23,42,0.12)] p-5 max-w-[280px] mx-auto">
-      <p className="font-extrabold text-azul mb-4">
-        Valens<span className="text-celeste">+</span>
-      </p>
-
-      <p className="text-slate-500 text-sm mb-4">Buenos días, Ana</p>
-
-      <div className="rounded-[16px] bg-slate-50 border border-slate-200 p-4 mb-4">
-        <p className="text-xs text-slate-400 mb-1">Próxima dosis</p>
-        <p className="font-semibold text-slate-800">Metformina</p>
-        <p className="text-slate-500 text-sm mt-1">08:00</p>
-        <p className="text-emerald-600 text-sm font-semibold mt-2">
-          ✓ Tomada
+    <div className="relative max-w-[280px] mx-auto">
+      <div className="blob w-56 h-56 bg-celeste/20 -top-8 -right-8" />
+      <div className="relative z-10 rounded-[28px] bg-white border border-slate-200/80 shadow-[0_35px_70px_-20px_rgba(16,65,123,0.3)] p-5">
+        <p className="font-extrabold text-azul mb-4">
+          Valens<span className="text-celeste">+</span>
         </p>
-      </div>
 
-      <div className="flex items-center justify-between text-sm">
-        <span className="text-slate-400">Estado</span>
-        <span className="font-semibold text-emerald-600">
-          Sin alertas activas
-        </span>
+        <p className="text-slate-500 text-sm mb-4">Buenos días, Ana</p>
+
+        <div className="rounded-2xl bg-slate-50 border border-slate-200 p-4 mb-4">
+          <p className="text-xs text-slate-400 mb-1">Próxima dosis</p>
+          <p className="font-semibold text-slate-800">Metformina</p>
+          <p className="text-slate-500 text-sm mt-1">08:00</p>
+          <p className="flex items-center gap-1.5 text-emerald-600 text-sm font-semibold mt-2">
+            <IconCheckCircle className="w-4 h-4" /> Tomada
+          </p>
+        </div>
+
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-slate-400">Estado</span>
+          <span className="font-semibold text-emerald-600">Sin alertas activas</span>
+        </div>
       </div>
     </div>
   );
@@ -82,8 +84,14 @@ export default function Waitlist() {
   }
 
   return (
-    <section id="waitlist" className="px-[8%] py-[100px]">
-      <motion.div {...fadeUp} className="text-center max-w-[720px] mx-auto mb-14">
+    <section id="waitlist" className="relative overflow-hidden px-[8%] py-[100px] bg-gradient-to-b from-white to-[#f2f6fb]">
+      <div className="blob w-[380px] h-[380px] bg-coral/10 top-10 -left-20" />
+
+      <motion.div {...fadeUp} className="relative z-10 text-center max-w-[720px] mx-auto mb-14">
+        <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.12em] uppercase mb-5 px-4 py-1.5 rounded-full bg-white text-azul border border-celeste/30 shadow-sm">
+          <IconShield className="w-3.5 h-3.5 text-celeste" /> Acceso anticipado
+        </span>
+
         <h2 className="text-3xl md:text-4xl font-extrabold text-azul">
           La seguridad farmacológica no debería depender de la suerte.
         </h2>
@@ -94,8 +102,8 @@ export default function Waitlist() {
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center max-w-[1000px] mx-auto">
-        <motion.div {...fadeUp}>
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center max-w-[1000px] mx-auto">
+        <motion.div {...fadeUp} className="rounded-[28px] bg-white border border-slate-200/80 shadow-[0_35px_70px_-25px_rgba(16,65,123,0.25)] p-8">
           {status === "success" ? (
             <Alert severity="success" sx={{ borderRadius: "14px" }}>
               <p className="font-bold mb-1">
@@ -150,31 +158,18 @@ export default function Waitlist() {
                 </Alert>
               )}
 
-              <Button
-                type="submit"
-                variant="contained"
-                disabled={status === "loading"}
-                sx={{
-                  background: "#e77c5e",
-                  padding: "16px",
-                  borderRadius: "12px",
-                  fontWeight: 700,
-                  textTransform: "none",
-                  fontSize: "1rem",
-                  "&:hover": { background: "#2dbecb" },
-                }}
-              >
+              <PrimaryButton type="submit" disabled={status === "loading"} sx={{ width: "100%", justifyContent: "center" }}>
                 {status === "loading" ? (
                   <CircularProgress size={22} sx={{ color: "white" }} />
                 ) : (
                   "Solicitar acceso anticipado"
                 )}
-              </Button>
+              </PrimaryButton>
 
               <a
                 href="mailto:contacto@valensplus.com"
                 onClick={() => trackEvent("contact_click")}
-                className="text-center text-sm font-semibold text-azul"
+                className="text-center text-sm font-semibold text-azul hover:text-celeste transition-colors"
               >
                 Contactar al equipo
               </a>

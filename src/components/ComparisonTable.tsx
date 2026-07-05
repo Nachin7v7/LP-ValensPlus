@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import SectionHeading from "@/components/shared/SectionHeading";
+import { IconCheckCircle } from "@/components/shared/Icons";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -12,7 +13,7 @@ type Mark = "yes" | "no" | "partial";
 
 const marks: Record<Mark, string> = {
   yes: "✓",
-  no: "✗",
+  no: "–",
   partial: "~",
 };
 
@@ -39,24 +40,32 @@ export default function ComparisonTable() {
 
       <motion.div
         {...fadeUp}
-        className="max-w-[900px] mx-auto overflow-x-auto rounded-[20px] border border-slate-200 bg-white"
+        className="max-w-[900px] mx-auto overflow-x-auto rounded-[24px] border border-slate-200/80 bg-white shadow-[0_30px_60px_-25px_rgba(16,65,123,0.2)]"
       >
         <table className="w-full min-w-[640px] text-sm">
           <thead>
-            <tr className="border-b border-slate-200">
-              <th className="text-left font-bold text-azul p-4">Función</th>
-              <th className="font-semibold text-slate-400 p-4">Métodos tradicionales</th>
-              <th className="font-semibold text-slate-400 p-4">Apps de recordatorio</th>
-              <th className="font-extrabold text-white bg-azul p-4">Valens+</th>
+            <tr>
+              <th className="text-left font-bold text-azul p-4 bg-white">Función</th>
+              <th className="font-semibold text-slate-400 p-4 bg-white">Métodos tradicionales</th>
+              <th className="font-semibold text-slate-400 p-4 bg-white">Apps de recordatorio</th>
+              <th className="font-extrabold text-white p-4 bg-gradient-to-br from-azul to-[#0b3159] rounded-t-none">
+                Valens+
+              </th>
             </tr>
           </thead>
           <tbody>
             {rows.map((r, i) => (
-              <tr key={r.feature} className={i % 2 === 0 ? "bg-white" : "bg-slate-50"}>
+              <tr key={r.feature} className={i % 2 === 0 ? "bg-white" : "bg-slate-50/60"}>
                 <td className="text-left font-semibold text-slate-700 p-4">{r.feature}</td>
                 <td className={`text-center p-4 ${markStyles[r.tradicional]}`}>{marks[r.tradicional]}</td>
                 <td className={`text-center p-4 ${markStyles[r.recordatorio]}`}>{marks[r.recordatorio]}</td>
-                <td className={`text-center p-4 bg-azul/5 ${markStyles[r.valens]}`}>{marks[r.valens]}</td>
+                <td className="text-center p-4 bg-celeste/5">
+                  {r.valens === "yes" ? (
+                    <IconCheckCircle className="w-5 h-5 text-celeste mx-auto" />
+                  ) : (
+                    <span className={markStyles[r.valens]}>{marks[r.valens]}</span>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>

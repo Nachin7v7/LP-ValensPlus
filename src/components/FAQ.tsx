@@ -1,6 +1,7 @@
 import { useState, type SyntheticEvent } from "react";
 import { Accordion, AccordionSummary, AccordionDetails } from "@mui/material";
 import SectionHeading from "@/components/shared/SectionHeading";
+import { IconPlus } from "@/components/shared/Icons";
 import { trackEvent } from "@/hooks/useAnalytics";
 
 const faqs = [
@@ -41,7 +42,7 @@ export default function FAQ() {
   }
 
   return (
-    <section className="px-[8%] py-[90px] bg-[#f4f7fb]">
+    <section id="faq" className="px-[8%] py-[90px] bg-[#f4f7fb]">
       <SectionHeading eyebrow="Preguntas frecuentes" title="¿Tienes dudas sobre Valens+?" />
 
       <div className="max-w-[760px] mx-auto flex flex-col gap-3">
@@ -50,14 +51,27 @@ export default function FAQ() {
             key={faq.question}
             expanded={expanded === i}
             onChange={handleChange(i)}
+            disableGutters
             sx={{
               borderRadius: "16px !important",
               border: "1px solid #e5e7eb",
               boxShadow: "none",
+              overflow: "hidden",
               "&::before": { display: "none" },
+              "&:hover": { borderColor: "#2dbecb55" },
             }}
           >
-            <AccordionSummary>
+            <AccordionSummary
+              expandIcon={
+                <span
+                  className={`flex items-center justify-center w-7 h-7 rounded-full transition-all duration-300 ${
+                    expanded === i ? "bg-azul text-white rotate-45" : "bg-celeste/10 text-azul"
+                  }`}
+                >
+                  <IconPlus className="w-4 h-4" />
+                </span>
+              }
+            >
               <span className="font-bold text-azul">{faq.question}</span>
             </AccordionSummary>
             <AccordionDetails>
